@@ -761,3 +761,52 @@ def export_prescription_geotiff():
     return Response(content=tiff_bytes, media_type="image/tiff", headers=headers)
 
 
+@router.get("/simulation/microclimate-risk")
+def get_microclimate_risk_simulation(days: int = 7):
+    """Simulate canopy microclimate dynamics, fungal spore germination risk, and spray advisories."""
+    from app.pipeline.microclimate_engine import (
+        CanopyMicroclimateSimulator,
+        SporeGerminationModel,
+        MicroclimateRiskFusionEngine,
+    )
+
+    days_clamped = max(1, min(14, days))
+    sim = CanopyMicroclimateSimulator(seed=42)
+    hourly = sim.simulate_hourly_weather(total_days=days_clamped)
+
+    model = SporeGerminationModel()
+    spore_summary = model.compute_daily_germination_index(hourly)
+
+    spray_advisory = MicroclimateRiskFusionEngine.evaluate_spray_window(hourly)
+
+    # Current realtime canopy telemetry (latest simulated hour)
+    latest = hourly[-1] if hourly else {}
+
+    # Farm zone hyperspectral baseline risks
+    zones_spec = {
+        "Zone A (North-West Corn)": 0.08,
+        "Zone B (North-East Wheat Focus)": 0.82,
+        "Zone C (South-West Soybeans)": 0.04,
+        "Zone D (South-East Barley)": 0.65,
+    }
+    fused_zones = MicroclimateRiskFusionEngine.compute_zone_fused_risk(
+        zones_spec, macro_germination_risk=spore_summary["mean_germination_risk"]
+    )
+
+    # Sample timeline for frontend charts (e.g. 1 sample every 4 hours)
+    step = max(1, len(hourly) // 42)
+    sampled_hourly = hourly[::step]
+
+    return {
+        "status": "success",
+        "farm_name": settings.FARM_NAME,
+        "days_simulated": days_clamped,
+        "canopy_telemetry_now": latest,
+        "spore_germination": spore_summary,
+        "spray_advisory": spray_advisory,
+        "zone_fused_risk": fused_zones,
+        "diurnal_weather_sampled": sampled_hourly,
+    }
+
+
+

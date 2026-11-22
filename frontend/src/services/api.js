@@ -107,6 +107,13 @@ export const apiService = {
     const response = await apiClient.post('/pipeline/tile-and-stitch');
     return response.data;
   },
+
+  async getMicroclimateRisk(days = 7) {
+    const response = await apiClient.get('/simulation/microclimate-risk', {
+      params: { days },
+    });
+    return response.data;
+  },
 };
 
 export default apiService;

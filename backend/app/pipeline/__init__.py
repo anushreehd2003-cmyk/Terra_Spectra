@@ -7,6 +7,11 @@ from app.pipeline.tiling_engine import GaussianTileStitcher
 from app.pipeline.temporal_progression import TemporalProgressionEngine
 from app.pipeline.geotiff_exporter import PrescriptionMapGenerator, GeoTIFFExporter
 from app.pipeline.disease_spread import FungalSpreadCA, EnvironmentalConditions
+from app.pipeline.microclimate_engine import (
+    CanopyMicroclimateSimulator,
+    SporeGerminationModel,
+    MicroclimateRiskFusionEngine,
+)
 
 __all__ = [
     "SpectralDimensionalityReducer",
@@ -19,4 +24,7 @@ __all__ = [
     "GeoTIFFExporter",
     "FungalSpreadCA",
     "EnvironmentalConditions",
+    "CanopyMicroclimateSimulator",
+    "SporeGerminationModel",
+    "MicroclimateRiskFusionEngine",
 ]

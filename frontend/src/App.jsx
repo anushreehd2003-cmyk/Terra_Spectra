@@ -5,6 +5,7 @@ import PCAMetricsCard from './components/PCAMetricsCard';
 import ModelPanel from './components/ModelPanel';
 import AuditReportCard from './components/AuditReportCard';
 import VRAPrescriptionDashboard from './components/VRAPrescriptionDashboard';
+import MicroclimateTelemetryPanel from './components/MicroclimateTelemetryPanel';
 import SpectralAttentionHeatmap from './components/SpectralAttentionHeatmap';
 import BenchmarkView from './components/BenchmarkView';
 import TemporalProgressionSlider from './components/TemporalProgressionSlider';
@@ -25,6 +26,7 @@ import {
   Award,
   Clock,
   Layers,
+  CloudRain,
 } from 'lucide-react';
 import apiService from './services/api';
 
@@ -182,6 +184,16 @@ export default function App() {
             <FileCheck2 className="w-3.5 h-3.5 text-emerald-400" />
             VRA Prescription
           </button>
+          <button
+            onClick={() => setActiveTab('microclimate')}
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-medium transition ${
+              activeTab === 'microclimate'
+                ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 shadow-sm'
+                : 'text-slate-400 hover:text-slate-200'
+            }`}
+          >
+            <CloudRain className="w-3.5 h-3.5 text-cyan-400" />
+            Microclimate &amp; Spores
           </button>
         </div>
 
@@ -214,6 +226,7 @@ export default function App() {
           {activeTab === 'map' && <MapView />}
           {activeTab === 'audit' && <AuditReportCard />}
           {activeTab === 'prescription' && <VRAPrescriptionDashboard />}
+          {activeTab === 'microclimate' && <MicroclimateTelemetryPanel />}
         </main>
 
         {/* Right Telemetry & PCA Sidebar */}
