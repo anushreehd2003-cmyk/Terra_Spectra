@@ -809,4 +809,55 @@ def get_microclimate_risk_simulation(days: int = 7):
     }
 
 
+@router.get("/analytics/yield-and-carbon-roi")
+def get_yield_and_carbon_roi(
+    wheat_price: Optional[float] = None,
+    corn_price: Optional[float] = None,
+    soybeans_price: Optional[float] = None,
+    barley_price: Optional[float] = None,
+    carbon_credit_usd: Optional[float] = None,
+):
+    """Calculate protected crop yields, net harvest revenue saved, and ESG carbon abatement metrics."""
+    from app.pipeline.yield_loss_engine import AgronomicYieldAndCarbonEngine
+
+    custom_prices = {}
+    if wheat_price is not None and wheat_price > 0:
+        custom_prices["Winter Wheat"] = float(wheat_price)
+    if corn_price is not None and corn_price > 0:
+        custom_prices["Corn / Maize"] = float(corn_price)
+    if soybeans_price is not None and soybeans_price > 0:
+        custom_prices["Soybeans"] = float(soybeans_price)
+    if barley_price is not None and barley_price > 0:
+        custom_prices["Barley"] = float(barley_price)
+
+    carbon_price = float(carbon_credit_usd) if carbon_credit_usd and carbon_credit_usd > 0 else 25.0
+
+    engine = AgronomicYieldAndCarbonEngine(
+        custom_prices=custom_prices,
+        carbon_credit_price=carbon_price,
+    )
+
+    # Fetch current prescription to retrieve real chemical savings
+    scene = get_or_create_scene()
+    presc_gen = PrescriptionMapGenerator(total_acres=settings.FARM_TOTAL_ACRES)
+    presc_data = presc_gen.compute_prescription(scene["risk_map"])
+
+    blanket_liters = float(presc_data["economic_impact"].get("blanket_spray_liters", 1011.7))
+    targeted_liters = float(presc_data["economic_impact"].get("terraspectra_targeted_liters", 216.0))
+
+    report = engine.compute_yield_and_esg_impact(
+        risk_map=scene["risk_map"],
+        targeted_liters_used=targeted_liters,
+        blanket_liters_baseline=blanket_liters,
+    )
+
+    return {
+        "status": "success",
+        "fungicide_cost_saved_usd": presc_data["economic_impact"]["savings_usd"],
+        "chemical_volume_saved_pct": presc_data["economic_impact"]["savings_pct"],
+        **report,
+    }
+
+
+
 

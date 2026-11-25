@@ -114,6 +114,13 @@ export const apiService = {
     });
     return response.data;
   },
+
+  async getYieldAndCarbonROI(params = {}) {
+    const response = await apiClient.get('/analytics/yield-and-carbon-roi', {
+      params,
+    });
+    return response.data;
+  },
 };
 
 export default apiService;

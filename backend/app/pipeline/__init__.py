@@ -12,6 +12,10 @@ from app.pipeline.microclimate_engine import (
     SporeGerminationModel,
     MicroclimateRiskFusionEngine,
 )
+from app.pipeline.yield_loss_engine import (
+    CropYieldParameters,
+    AgronomicYieldAndCarbonEngine,
+)
 
 __all__ = [
     "SpectralDimensionalityReducer",
@@ -27,4 +31,6 @@ __all__ = [
     "CanopyMicroclimateSimulator",
     "SporeGerminationModel",
     "MicroclimateRiskFusionEngine",
+    "CropYieldParameters",
+    "AgronomicYieldAndCarbonEngine",
 ]

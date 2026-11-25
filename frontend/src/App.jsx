@@ -6,6 +6,7 @@ import ModelPanel from './components/ModelPanel';
 import AuditReportCard from './components/AuditReportCard';
 import VRAPrescriptionDashboard from './components/VRAPrescriptionDashboard';
 import MicroclimateTelemetryPanel from './components/MicroclimateTelemetryPanel';
+import YieldLossDashboard from './components/YieldLossDashboard';
 import SpectralAttentionHeatmap from './components/SpectralAttentionHeatmap';
 import BenchmarkView from './components/BenchmarkView';
 import TemporalProgressionSlider from './components/TemporalProgressionSlider';
@@ -27,6 +28,7 @@ import {
   Clock,
   Layers,
   CloudRain,
+  TrendingUp,
 } from 'lucide-react';
 import apiService from './services/api';
 
@@ -195,6 +197,17 @@ export default function App() {
             <CloudRain className="w-3.5 h-3.5 text-cyan-400" />
             Microclimate &amp; Spores
           </button>
+          <button
+            onClick={() => setActiveTab('yield')}
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-medium transition ${
+              activeTab === 'yield'
+                ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 shadow-sm'
+                : 'text-slate-400 hover:text-slate-200'
+            }`}
+          >
+            <TrendingUp className="w-3.5 h-3.5 text-emerald-400" />
+            Yield &amp; Carbon ROI
+          </button>
         </div>
 
         {/* Status Indicators */}
@@ -227,6 +240,7 @@ export default function App() {
           {activeTab === 'audit' && <AuditReportCard />}
           {activeTab === 'prescription' && <VRAPrescriptionDashboard />}
           {activeTab === 'microclimate' && <MicroclimateTelemetryPanel />}
+          {activeTab === 'yield' && <YieldLossDashboard />}
         </main>
 
         {/* Right Telemetry & PCA Sidebar */}
