@@ -859,5 +859,59 @@ def get_yield_and_carbon_roi(
     }
 
 
+@router.get("/pipeline/cloud-mask-qa")
+def get_cloud_mask_and_harmonization_qa(cloud_cover_fraction: float = 0.12):
+    """Run atmospheric cloud/shadow QA masking, spectral inpainting, and Sentinel-2 harmonization."""
+    from app.pipeline.cloud_masking import CloudAndShadowMasker, CrossSensorHarmonizer
+
+    scene = get_or_create_scene()
+    clean_cube = scene["cube"]
+
+    masker = CloudAndShadowMasker()
+    clamped_fraction = max(0.0, min(0.50, cloud_cover_fraction))
+    contaminated_cube, _ = masker.inject_synthetic_clouds(
+        clean_cube, cloud_fraction=clamped_fraction, seed=42
+    )
+    qa_mask = masker.detect_qa_mask(contaminated_cube)
+    reconstructed_cube, inpaint_info = masker.inpaint_contaminated_pixels(contaminated_cube, qa_mask)
+
+    H, W = qa_mask.shape
+    total_pixels = H * W
+    acres_per_pixel = settings.FARM_TOTAL_ACRES / total_pixels
+
+    clear_px = int(np.sum(qa_mask == masker.QA_CLEAR))
+    cirrus_px = int(np.sum(qa_mask == masker.QA_THIN_CIRRUS))
+    cloud_px = int(np.sum(qa_mask == masker.QA_OPAQUE_CLOUD))
+    shadow_px = int(np.sum(qa_mask == masker.QA_CLOUD_SHADOW))
+
+    mse_before = float(np.mean((clean_cube - contaminated_cube) ** 2))
+    mse_after = float(np.mean((clean_cube - reconstructed_cube) ** 2))
+    psnr_after = float(20.0 * np.log10(1.0 / np.sqrt(mse_after + 1e-10)))
+
+    harmonizer = CrossSensorHarmonizer()
+    s2_indices = harmonizer.compute_harmonized_indices(reconstructed_cube)
+
+    return {
+        "status": "success",
+        "farm_name": settings.FARM_NAME,
+        "qa_summary": {
+            "clear_sky_pct": round((clear_px / total_pixels) * 100.0, 1),
+            "clear_acres": round(clear_px * acres_per_pixel, 1),
+            "thin_cirrus_acres": round(cirrus_px * acres_per_pixel, 1),
+            "opaque_cloud_acres": round(cloud_px * acres_per_pixel, 1),
+            "cast_shadow_acres": round(shadow_px * acres_per_pixel, 1),
+        },
+        "inpainting_metrics": {
+            "pixels_inpainted": inpaint_info["pixels_inpainted"],
+            "mse_before_masking": round(mse_before, 5),
+            "mse_after_inpainting": round(mse_after, 5),
+            "restored_psnr_db": round(psnr_after, 2),
+        },
+        "sentinel2_harmonization": s2_indices,
+        "qa_grid_sample": qa_mask.tolist(),
+    }
+
+
+
 
 

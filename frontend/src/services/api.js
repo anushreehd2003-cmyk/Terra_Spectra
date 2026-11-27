@@ -121,6 +121,13 @@ export const apiService = {
     });
     return response.data;
   },
+
+  async getCloudMaskQA(cloudCoverFraction = 0.12) {
+    const response = await apiClient.get('/pipeline/cloud-mask-qa', {
+      params: { cloud_cover_fraction: cloudCoverFraction },
+    });
+    return response.data;
+  },
 };
 
 export default apiService;

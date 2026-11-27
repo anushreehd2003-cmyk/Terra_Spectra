@@ -7,6 +7,7 @@ import AuditReportCard from './components/AuditReportCard';
 import VRAPrescriptionDashboard from './components/VRAPrescriptionDashboard';
 import MicroclimateTelemetryPanel from './components/MicroclimateTelemetryPanel';
 import YieldLossDashboard from './components/YieldLossDashboard';
+import CloudMaskMonitor from './components/CloudMaskMonitor';
 import SpectralAttentionHeatmap from './components/SpectralAttentionHeatmap';
 import BenchmarkView from './components/BenchmarkView';
 import TemporalProgressionSlider from './components/TemporalProgressionSlider';
@@ -29,6 +30,7 @@ import {
   Layers,
   CloudRain,
   TrendingUp,
+  CloudOff,
 } from 'lucide-react';
 import apiService from './services/api';
 
@@ -208,6 +210,17 @@ export default function App() {
             <TrendingUp className="w-3.5 h-3.5 text-emerald-400" />
             Yield &amp; Carbon ROI
           </button>
+          <button
+            onClick={() => setActiveTab('cloud')}
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-medium transition ${
+              activeTab === 'cloud'
+                ? 'bg-sky-500/20 text-sky-300 border border-sky-500/40 shadow-sm'
+                : 'text-slate-400 hover:text-slate-200'
+            }`}
+          >
+            <CloudOff className="w-3.5 h-3.5 text-sky-400" />
+            Cloud &amp; Sensor QA
+          </button>
         </div>
 
         {/* Status Indicators */}
@@ -241,6 +254,7 @@ export default function App() {
           {activeTab === 'prescription' && <VRAPrescriptionDashboard />}
           {activeTab === 'microclimate' && <MicroclimateTelemetryPanel />}
           {activeTab === 'yield' && <YieldLossDashboard />}
+          {activeTab === 'cloud' && <CloudMaskMonitor />}
         </main>
 
         {/* Right Telemetry & PCA Sidebar */}

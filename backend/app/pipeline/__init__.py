@@ -16,6 +16,10 @@ from app.pipeline.yield_loss_engine import (
     CropYieldParameters,
     AgronomicYieldAndCarbonEngine,
 )
+from app.pipeline.cloud_masking import (
+    CloudAndShadowMasker,
+    CrossSensorHarmonizer,
+)
 
 __all__ = [
     "SpectralDimensionalityReducer",
@@ -33,4 +37,6 @@ __all__ = [
     "MicroclimateRiskFusionEngine",
     "CropYieldParameters",
     "AgronomicYieldAndCarbonEngine",
+    "CloudAndShadowMasker",
+    "CrossSensorHarmonizer",
 ]
