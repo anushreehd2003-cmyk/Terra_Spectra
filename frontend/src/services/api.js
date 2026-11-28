@@ -128,6 +128,13 @@ export const apiService = {
     });
     return response.data;
   },
+
+  async getDroneMissionPlan(params = {}) {
+    const response = await apiClient.get('/export/drone-mission', {
+      params,
+    });
+    return response.data;
+  },
 };
 
 export default apiService;

@@ -20,6 +20,7 @@ from app.pipeline.cloud_masking import (
     CloudAndShadowMasker,
     CrossSensorHarmonizer,
 )
+from app.pipeline.drone_mission_planner import DroneMissionPlanner
 
 __all__ = [
     "SpectralDimensionalityReducer",
@@ -39,4 +40,5 @@ __all__ = [
     "AgronomicYieldAndCarbonEngine",
     "CloudAndShadowMasker",
     "CrossSensorHarmonizer",
+    "DroneMissionPlanner",
 ]

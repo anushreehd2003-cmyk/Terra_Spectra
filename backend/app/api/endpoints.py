@@ -912,6 +912,36 @@ def get_cloud_mask_and_harmonization_qa(cloud_cover_fraction: float = 0.12):
     }
 
 
+@router.get("/export/drone-mission")
+def export_drone_mission_plan(
+    altitude_m: float = 12.0,
+    swath_width_m: float = 8.0,
+    speed_ms: float = 7.5,
+    risk_threshold: float = 0.40,
+):
+    """Generate a MAVLink/QGroundControl UAV Boustrophedon flight plan over hotspot zones."""
+    from app.pipeline.drone_mission_planner import DroneMissionPlanner
+
+    scene = get_or_create_scene()
+    risk_map = scene["risk_map"]
+
+    planner = DroneMissionPlanner(transform=AffineGeoTransform())
+    mission = planner.generate_mission_plan(
+        risk_map=risk_map,
+        risk_threshold=max(0.15, min(0.90, risk_threshold)),
+        altitude_m=max(5.0, min(50.0, altitude_m)),
+        swath_width_m=max(3.0, min(20.0, swath_width_m)),
+        speed_ms=max(2.0, min(15.0, speed_ms)),
+    )
+
+    return {
+        "status": "success",
+        "farm_name": settings.FARM_NAME,
+        "hotspot_grid": (risk_map >= risk_threshold).astype(int).tolist(),
+        **mission,
+    }
+
+
 
 
 

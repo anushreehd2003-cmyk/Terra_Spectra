@@ -8,6 +8,7 @@ import VRAPrescriptionDashboard from './components/VRAPrescriptionDashboard';
 import MicroclimateTelemetryPanel from './components/MicroclimateTelemetryPanel';
 import YieldLossDashboard from './components/YieldLossDashboard';
 import CloudMaskMonitor from './components/CloudMaskMonitor';
+import DroneMissionPlanner from './components/DroneMissionPlanner';
 import SpectralAttentionHeatmap from './components/SpectralAttentionHeatmap';
 import BenchmarkView from './components/BenchmarkView';
 import TemporalProgressionSlider from './components/TemporalProgressionSlider';
@@ -31,6 +32,7 @@ import {
   CloudRain,
   TrendingUp,
   CloudOff,
+  Navigation,
 } from 'lucide-react';
 import apiService from './services/api';
 
@@ -221,6 +223,17 @@ export default function App() {
             <CloudOff className="w-3.5 h-3.5 text-sky-400" />
             Cloud &amp; Sensor QA
           </button>
+          <button
+            onClick={() => setActiveTab('drone')}
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-medium transition ${
+              activeTab === 'drone'
+                ? 'bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 shadow-sm'
+                : 'text-slate-400 hover:text-slate-200'
+            }`}
+          >
+            <Navigation className="w-3.5 h-3.5 text-indigo-400" />
+            UAV Mission
+          </button>
         </div>
 
         {/* Status Indicators */}
@@ -255,6 +268,7 @@ export default function App() {
           {activeTab === 'microclimate' && <MicroclimateTelemetryPanel />}
           {activeTab === 'yield' && <YieldLossDashboard />}
           {activeTab === 'cloud' && <CloudMaskMonitor />}
+          {activeTab === 'drone' && <DroneMissionPlanner />}
         </main>
 
         {/* Right Telemetry & PCA Sidebar */}
