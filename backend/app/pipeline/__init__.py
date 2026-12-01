@@ -21,6 +21,7 @@ from app.pipeline.cloud_masking import (
     CrossSensorHarmonizer,
 )
 from app.pipeline.drone_mission_planner import DroneMissionPlanner
+from app.pipeline.drift_monitor import SpectralDriftMonitor
 
 __all__ = [
     "SpectralDimensionalityReducer",
@@ -41,4 +42,5 @@ __all__ = [
     "CloudAndShadowMasker",
     "CrossSensorHarmonizer",
     "DroneMissionPlanner",
+    "SpectralDriftMonitor",
 ]

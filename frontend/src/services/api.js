@@ -135,6 +135,13 @@ export const apiService = {
     });
     return response.data;
   },
+
+  async getDriftMonitor(driftSeverity = 0.15) {
+    const response = await apiClient.get('/model/drift-monitor', {
+      params: { drift_severity: driftSeverity },
+    });
+    return response.data;
+  },
 };
 
 export default apiService;

@@ -942,6 +942,34 @@ def export_drone_mission_plan(
     }
 
 
+@router.get("/model/drift-monitor")
+def get_model_drift_monitor(drift_severity: float = 0.15):
+    """Run MLOps spectral covariate drift (PSI), PCA latent shift, and confidence entropy check."""
+    from app.pipeline.drift_monitor import SpectralDriftMonitor
+
+    scene = get_or_create_scene()
+    ref_cube = scene["cube"]
+    risk_map = scene["risk_map"]
+    reducer = get_or_create_reducer()
+
+    monitor = SpectralDriftMonitor()
+    severity_clamped = max(0.0, min(1.0, drift_severity))
+    curr_cube = monitor.simulate_production_drift(ref_cube, drift_severity=severity_clamped)
+    report = monitor.evaluate_drift(
+        reference_cube=ref_cube,
+        current_cube=curr_cube,
+        risk_map=risk_map,
+        reducer=reducer,
+    )
+
+    return {
+        "status": "success",
+        "farm_name": settings.FARM_NAME,
+        "simulated_drift_severity": severity_clamped,
+        **report,
+    }
+
+
 
 
 
