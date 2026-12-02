@@ -970,6 +970,25 @@ def get_model_drift_monitor(drift_severity: float = 0.15):
     }
 
 
+@router.get("/model/edge-quantization")
+def get_edge_quantization_profile(target_device: str = "jetson_orin_nano"):
+    """Profile FP32 vs. Dynamic INT8 quantization of the Hybrid 3D-CNN + ViT model."""
+    from app.models.edge_quantization import EdgeQuantizationProfiler
+
+    model = get_or_create_hybrid_model()
+    profiler = EdgeQuantizationProfiler(model)
+    report = profiler.run_profile(
+        sample_shape=(1, 1, settings.PCA_COMPONENTS, 16, 16),
+        target_device=target_device,
+    )
+
+    return {
+        "status": "success",
+        "farm_name": settings.FARM_NAME,
+        **report,
+    }
+
+
 
 
 

@@ -142,6 +142,13 @@ export const apiService = {
     });
     return response.data;
   },
+
+  async getEdgeQuantizationProfile(targetDevice = 'jetson_orin_nano') {
+    const response = await apiClient.get('/model/edge-quantization', {
+      params: { target_device: targetDevice },
+    });
+    return response.data;
+  },
 };
 
 export default apiService;

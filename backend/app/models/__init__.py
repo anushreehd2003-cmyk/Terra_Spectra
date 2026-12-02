@@ -7,6 +7,7 @@ from app.models.dataset import HyperspectralPatchDataset, create_hyperspectral_d
 from app.models.trainer import DiseaseForecastingTrainer
 from app.models.benchmarking import Baseline2DCNN, ModelBenchmarker
 from app.models.spectral_attribution import SpectralGradCAM, SpectralBandAttributionAnalyzer
+from app.models.edge_quantization import EdgeQuantizationProfiler
 
 __all__ = [
     "SpatialSpectralCNN3D",
@@ -20,4 +21,5 @@ __all__ = [
     "ModelBenchmarker",
     "SpectralGradCAM",
     "SpectralBandAttributionAnalyzer",
+    "EdgeQuantizationProfiler",
 ]

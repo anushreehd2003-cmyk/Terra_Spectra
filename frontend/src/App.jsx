@@ -10,6 +10,7 @@ import YieldLossDashboard from './components/YieldLossDashboard';
 import CloudMaskMonitor from './components/CloudMaskMonitor';
 import DroneMissionPlanner from './components/DroneMissionPlanner';
 import DriftMonitorPanel from './components/DriftMonitorPanel';
+import EdgeQuantizationPanel from './components/EdgeQuantizationPanel';
 import SpectralAttentionHeatmap from './components/SpectralAttentionHeatmap';
 import BenchmarkView from './components/BenchmarkView';
 import TemporalProgressionSlider from './components/TemporalProgressionSlider';
@@ -34,6 +35,7 @@ import {
   TrendingUp,
   CloudOff,
   Navigation,
+  Cpu,
 } from 'lucide-react';
 import apiService from './services/api';
 
@@ -246,6 +248,17 @@ export default function App() {
             <ShieldAlert className="w-3.5 h-3.5 text-amber-400" />
             Model Drift
           </button>
+          <button
+            onClick={() => setActiveTab('edge')}
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-medium transition ${
+              activeTab === 'edge'
+                ? 'bg-teal-500/20 text-teal-300 border border-teal-500/40 shadow-sm'
+                : 'text-slate-400 hover:text-slate-200'
+            }`}
+          >
+            <Cpu className="w-3.5 h-3.5 text-teal-400" />
+            Edge INT8
+          </button>
         </div>
 
         {/* Status Indicators */}
@@ -282,6 +295,7 @@ export default function App() {
           {activeTab === 'cloud' && <CloudMaskMonitor />}
           {activeTab === 'drone' && <DroneMissionPlanner />}
           {activeTab === 'drift' && <DriftMonitorPanel />}
+          {activeTab === 'edge' && <EdgeQuantizationPanel />}
         </main>
 
         {/* Right Telemetry & PCA Sidebar */}
