@@ -149,6 +149,11 @@ export const apiService = {
     });
     return response.data;
   },
+
+  async getBiophysicalIndices() {
+    const response = await apiClient.get('/spectral/biophysical-indices');
+    return response.data;
+  },
 };
 
 export default apiService;

@@ -989,6 +989,25 @@ def get_edge_quantization_profile(target_device: str = "jetson_orin_nano"):
     }
 
 
+@router.get("/spectral/biophysical-indices")
+def get_biophysical_indices():
+    """Compute narrow-band hyperspectral indices (NDRE, NDWI, PRI, PSRI, ARI1) and BBCH phenology."""
+    from app.pipeline.phenology_indices import HyperspectralIndexCalculator
+
+    scene = get_or_create_scene()
+    calc = HyperspectralIndexCalculator()
+    report = calc.analyze_scene(
+        cube=scene["cube"],
+        disease_mask=scene["disease_mask"],
+    )
+
+    return {
+        "status": "success",
+        "farm_name": settings.FARM_NAME,
+        **report,
+    }
+
+
 
 
 

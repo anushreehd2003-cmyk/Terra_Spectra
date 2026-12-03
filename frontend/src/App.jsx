@@ -11,6 +11,7 @@ import CloudMaskMonitor from './components/CloudMaskMonitor';
 import DroneMissionPlanner from './components/DroneMissionPlanner';
 import DriftMonitorPanel from './components/DriftMonitorPanel';
 import EdgeQuantizationPanel from './components/EdgeQuantizationPanel';
+import BiophysicalIndicesPanel from './components/BiophysicalIndicesPanel';
 import SpectralAttentionHeatmap from './components/SpectralAttentionHeatmap';
 import BenchmarkView from './components/BenchmarkView';
 import TemporalProgressionSlider from './components/TemporalProgressionSlider';
@@ -259,6 +260,17 @@ export default function App() {
             <Cpu className="w-3.5 h-3.5 text-teal-400" />
             Edge INT8
           </button>
+          <button
+            onClick={() => setActiveTab('indices')}
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-medium transition ${
+              activeTab === 'indices'
+                ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 shadow-sm'
+                : 'text-slate-400 hover:text-slate-200'
+            }`}
+          >
+            <Sparkles className="w-3.5 h-3.5 text-emerald-400" />
+            Bio Indices
+          </button>
         </div>
 
         {/* Status Indicators */}
@@ -296,6 +308,7 @@ export default function App() {
           {activeTab === 'drone' && <DroneMissionPlanner />}
           {activeTab === 'drift' && <DriftMonitorPanel />}
           {activeTab === 'edge' && <EdgeQuantizationPanel />}
+          {activeTab === 'indices' && <BiophysicalIndicesPanel />}
         </main>
 
         {/* Right Telemetry & PCA Sidebar */}

@@ -22,6 +22,7 @@ from app.pipeline.cloud_masking import (
 )
 from app.pipeline.drone_mission_planner import DroneMissionPlanner
 from app.pipeline.drift_monitor import SpectralDriftMonitor
+from app.pipeline.phenology_indices import HyperspectralIndexCalculator
 
 __all__ = [
     "SpectralDimensionalityReducer",
@@ -43,4 +44,5 @@ __all__ = [
     "CrossSensorHarmonizer",
     "DroneMissionPlanner",
     "SpectralDriftMonitor",
+    "HyperspectralIndexCalculator",
 ]
